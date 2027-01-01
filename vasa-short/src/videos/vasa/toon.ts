@@ -826,14 +826,13 @@ export const fxNote = (p: Pen, kind: number, col = "#1f2a44") => {
 };
 
 /** spark / impact star on a 500 x 500 canvas; t in 0..1 */
-export const fxBurst = (p: Pen, t: number, col = "#fff3b0", rays = 10, r0 = 40, r1 = 230) => {
-  const c = 250, e = 1 - (1 - t) ** 3;
+export const fxBurst = (p: Pen, t: number, col = "#ffe04a", rays = 11) => {
+  const c = 250, e = 1 - (1 - t) ** 3, k = 1 - t * t; // shout lines fly outward, clear of the head, and thin out
   for (let i = 0; i < rays; i++) {
-    const a = rad((i * 360) / rays + 7 * (i % 2)), ra = r0 + (r1 - r0) * e * (0.75 + 0.25 * (i % 2));
-    p.poly([[c + r0 * 0.5 * Math.cos(a + 0.18), c + r0 * 0.5 * Math.sin(a + 0.18)], [c + ra * Math.cos(a), c + ra * Math.sin(a)],
-      [c + r0 * 0.5 * Math.cos(a - 0.18), c + r0 * 0.5 * Math.sin(a - 0.18)]], col, Math.max(3, 8 * (1 - t)));
+    const a = rad((i * 360) / rays + 8), r0 = 78 + 75 * e, r1 = r0 + (i % 2 ? 46 : 70) * (0.4 + 0.6 * e), w0 = 4 * k + 1, w1 = 12 * k + 1;
+    const at = (r: number, w: number): P2 => [c + r * Math.cos(a) - w * Math.sin(a), c + r * Math.sin(a) + w * Math.cos(a)];
+    p.poly([at(r0, w0), at(r1, w1), at(r1, -w1), at(r0, -w0)], col, 5);
   }
-  if (t < 0.5) p.ell(c, c, r0 * (1.4 - t), r0 * (1.4 - t), WHITE, 8);
 };
 
 /** water splash crown on an 800 x 800 canvas; t in 0..1 */
