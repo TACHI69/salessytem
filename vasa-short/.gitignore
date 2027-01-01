@@ -1,0 +1,8 @@
+node_modules
+out
+.cache
+__pycache__
+audio/_cache
+audio/*.wav
+voice/raw.*
+voice/tight.wav
